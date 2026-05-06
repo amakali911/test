@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Kairo.dev Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            Kairo.dev
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item active">
+                <i class="fas fa-home" style="margin-right: 10px;"></i> Dashboard
+            </a>
+            <a href="users.html" class="nav-item">
+                <i class="fas fa-users" style="margin-right: 10px;"></i> Users
+            </a>
+            <a href="licenses.html" class="nav-item">
+                <i class="fas fa-key" style="margin-right: 10px;"></i> Licenses
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main-wrapper">
+        <header>
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="globalSearch" class="search-input" placeholder="Search everywhere...">
+                <div id="searchResults" class="search-results hidden"></div>
+            </div>
+            <div class="user-menu">
+                <span id="adminUsername">Admin</span>
+                <button id="logoutBtn" class="btn btn-ghost">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-title">Total Users</span>
+                    <span class="stat-value" id="statTotalUsers">-</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-title">Total Licenses</span>
+                    <span class="stat-value" id="statTotalLicenses">-</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-title">Active Licenses</span>
+                    <span class="stat-value" id="statActiveLicenses">-</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-title">Expired Licenses</span>
+                    <span class="stat-value" id="statExpiredLicenses">-</span>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2>Recent Activity</h2>
+                <button class="btn btn-primary" onclick="openCreateModal()">
+                    <i class="fas fa-plus"></i> Create License
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table id="recentActivityTable">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Entity</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activityList">
+                        <!-- Populated by JS -->
+                        <tr>
+                            <td colspan="3" style="text-align: center;">Loading activity...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create License Modal -->
+    <div id="createModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Create Licenses</h3>
+                <button class="btn btn-ghost" onclick="closeCreateModal()">&times;</button>
+            </div>
+            <form id="createLicenseForm">
+                <div class="form-group">
+                    <label class="form-label">License Amount (1-100)</label>
+                    <input type="number" id="licenseAmount" class="form-control" min="1" max="100" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Product Name</label>
+                    <input type="text" id="productName" class="form-control" placeholder="e.g. Kairo Pro" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">License Time</label>
+                    <select id="licenseTime" class="form-control" required>
+                        <option value="Daily">Daily</option>
+                        <option value="Weekly">Weekly</option>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Quarterly">Quarterly</option>
+                        <option value="Yearly">Yearly</option>
+                    </select>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 2rem;">
+                    <button type="button" class="btn btn-ghost" onclick="closeCreateModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Generate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/search.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initDashboard();
+        });
+    </script>
+</body>
+</html>

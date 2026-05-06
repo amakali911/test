@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Kairo.dev Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1>Kairo.dev</h1>
+            <p>Admin Control Panel</p>
+        </div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" id="username" class="form-control" required placeholder="Enter admin username">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" id="password" class="form-control" required placeholder="Enter admin password">
+            </div>
+            <div id="loginError" class="badge badge-danger hidden" style="width: 100%; text-align: center; margin-bottom: 1rem; border-radius: 4px;">
+                Invalid credentials
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+        </form>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        // Simple redirect if already logged in
+        if (localStorage.getItem('admin_token')) {
+            window.location.href = 'index.html';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorEl = document.getElementById('loginError');
+            
+            errorEl.classList.add('hidden');
+
+            try {
+                const response = await api.post('/login', { username, password });
+                if (response.token) {
+                    localStorage.setItem('admin_token', response.token);
+                    localStorage.setItem('admin_user', JSON.stringify(response.admin));
+                    window.location.href = 'index.html';
+                } else {
+                    errorEl.textContent = response.message || 'Login failed';
+                    errorEl.classList.remove('hidden');
+                }
+            } catch (err) {
+                errorEl.textContent = err.message || 'An error occurred';
+                errorEl.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

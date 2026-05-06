@@ -1,0 +1,6 @@
+node_modules/
+*.tar.gz
+*.zip
+database/kairo.db
+.DS_Store
+*.log
